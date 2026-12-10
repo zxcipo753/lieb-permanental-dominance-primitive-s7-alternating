@@ -1,0 +1,28 @@
+{
+  "title": "Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We establish five main theorems toward Lieb's 1966 permanental dominance conjecture for complex Hermitian positive semidefinite matrices of arbitrary rank. (1) Every primitive subgroup H of S_n not containing A_n with n >= 532 satisfies absolute-monomial dominance, with zero Cameron exceptions. (2) Every subgroup H of S_7 (all 96 conjugacy classes) and every irreducible character of H satisfies permanental dominance, closing PSL_2(7) via a six-set first-exchange inequality, sharpened symmetric-tensor spectral caps, and a Fano M-deficit coupling. (3) Across all self-conjugate partitions of n of arbitrary Frobenius rank d <= sqrt(n), the alternating split correction satisfies |Delta_lambda(A)| <= 2^{-n/2+o(n)}(P-1) (and exp(-Omega_eps(n log n))(P-1) for d >= eps sqrt(n)), and all self-conjugate profiles with d^2 log(d+2) = o(log n) satisfy ordinary gap >= (1/2-o(1))(P-1) and both split inequalities without arm-separation hypotheses via a falling-factorial Pieri inverse. (4) Combining a diluted-Cholesky spectral-dispersion permanent lower bound, a cardioid complex random-variable cycle sieve, and selective overloaded-label scaling, every partition lambda of n with max(lambda_1, lambda'_1) <= n/(log n)^{11} satisfies permanental dominance across the entire permanent axis (including all squares, staircases, and Plancherel-scale diagrams in both S_n and A_n), together with almost-linear cores t = O(n/(log n)^3) and matrix-regime closures for large log P, large Frobenius norm, small spectral norm, and small effective cycle radius. (5) For non-self-conjugate characters, we prove strict ordinary dominance for all two-row partitions via binary-cut double-coset twirling, two-column dominance via midpoint second-difference telescoping, long-column closure, strict fixed-core lifting, and a weak-core cushion for nonsplit A_n characters.",
+  "keywords": [
+    "Lieb permanental dominance conjecture",
+    "immanants",
+    "generalized matrix functions",
+    "primitive permutation groups",
+    "symmetric group S_7",
+    "alternating group A_n",
+    "positive semidefinite matrices"
+  ],
+  "license": "MIT"
+}

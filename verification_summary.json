@@ -1,0 +1,33 @@
+{
+  "all_primitive_n_ge_532": {
+    "status": "PASS",
+    "elapsed_sec": 0.07,
+    "cutoff_n": 532,
+    "s5_wr_s2_subgroups": 10
+  },
+  "s7_f42_and_a7_and_psl_deg3_6": {
+    "status": "PASS",
+    "elapsed_sec": 0.189,
+    "f42_cells": 395
+  },
+  "s7_psl27_all_P_windows": {
+    "status": "PASS",
+    "elapsed_sec": 0.89,
+    "windows_certified": [
+      "[1,2]",
+      "(2,59/25]",
+      "[59/25,3]",
+      "[3,179/4]",
+      "[179/4,62)",
+      "[62,120]",
+      "[120,168]",
+      "[168,infty)"
+    ]
+  },
+  "an_sn_core_identities": {
+    "status": "PASS",
+    "elapsed_sec": 0.138
+  },
+  "total_elapsed_sec": 1.287,
+  "overall_status": "ALL PASSED"
+}

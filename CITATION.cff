@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+title: "Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters"
+version: "1.0.0"
+doi: "10.5281/zenodo.25053876"
+date-released: "2026-12-10"
+authors:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/lieb-permanental-dominance-primitive-s7-alternating"
+license: MIT
+keywords:
+  - "Lieb permanental dominance conjecture"
+  - "immanants"
+  - "generalized matrix functions"
+  - "primitive permutation groups"
+  - "symmetric group"
+  - "alternating group"
+  - "positive semidefinite matrices"
