@@ -1,0 +1,7 @@
+name = "LiebP1"
+version = "0.1.0"
+defaultTargets = ["LiebP1"]
+
+[[lean_lib]]
+name = "LiebP1"
+moreLeanArgs = ["-M", "4096", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]

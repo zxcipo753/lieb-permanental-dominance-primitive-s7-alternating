@@ -9,10 +9,11 @@ Standalone exact verification suite for:
      two-row binary-cut double-coset positivity, two-column telescoping, and subdirect S_7).
 
 Pure Python 3 standard library only (zero external packages, zero floating-point
-arithmetic in any certified inequality). Run with assertions enabled: `python3 verify.py`.
+arithmetic in any certified inequality). Every check raises RuntimeError explicitly (safe under -O).
 """
-if not __debug__:
-    raise RuntimeError("assertions required (do not run with -O)")
+def _check(cond, msg="verification check failed"):
+    if not cond:
+        raise RuntimeError(msg)
 
 import cmath
 import json
@@ -44,7 +45,7 @@ def _counts(m):
     for i in range(2, m + 1):
         D.append((i - 1) * (D[-1] + D[-2]))
     N = [comb(m, t) * D[t] for t in range(m + 1)]
-    assert sum(N) == fac(m)
+    _check(sum(N) == fac(m))
     return N
 
 
@@ -105,9 +106,9 @@ def _classes(m):
     out = []
     for p in _parts(m):
         z = prod(i ** b * fac(b) for i, b in Counter(p).items())
-        assert fac(m) % z == 0
+        _check(fac(m) % z == 0)
         out.append((p, fac(m) // z, (m - len(p)) % 2))
-    assert sum(v for _, v, _ in out) == fac(m)
+    _check(sum(v for _, v, _ in out) == fac(m))
     return out
 
 
@@ -121,7 +122,7 @@ def _subsets_hist(m, k, alt=False):
         g = _rep(p)
         t = _ct([num[tuple(sorted(g[j] for j in x))] for x in pts])
         H[t] += v
-    assert sum(H.values()) == fac(m) // (1 + alt)
+    _check(sum(H.values()) == fac(m) // (1 + alt))
     return H
 
 
@@ -139,7 +140,7 @@ def _grid_hist_parts(m):
         t = _ct([m * h[y] + x for x in range(m) for y in range(m)])
         for a in (0, 1):
             H[4 + a + 2 * (a ^ e)][t] += v * (fac(m) // 2)
-    assert all(sum(X.values()) == (fac(m) // 2) ** 2 for X in H)
+    _check(all(sum(X.values()) == (fac(m) // 2) ** 2 for X in H))
     return H
 
 
@@ -149,7 +150,7 @@ def _u_cycle(l):
         return (0, 1, 2, 6, 7)[l]
     b, a = l // 3, int(l % 3 == 2)
     h = l - a - 2 * b
-    assert 0 <= h <= 2 * b
+    _check(0 <= h <= 2 * b)
     return isqrt((1 << (2 * a + 4 * b - h)) * 3 ** h)
 
 
@@ -160,15 +161,15 @@ def _certify_cameron(H, get_fixed=False):
     A = B = C = F(0)
     small = fixed = F(0)
     n = sum(next(iter(H)))
-    assert H[(1,) * n] == 1
+    _check(H[(1,) * n] == 1)
     for t, v in H.items():
-        assert sum(t) == n
+        _check(sum(t) == n)
         s = n - t.count(1)
         if not s:
             continue
         D = 1 << s
         U = prod(map(_u_cycle, t))
-        assert U * U >= D
+        _check(U * U >= D)
         x, y = F(D, U), F(U)
         aa, bb = F(v, D), F(v, U)
         A += aa
@@ -179,15 +180,15 @@ def _certify_cameron(H, get_fixed=False):
             def cost(z):
                 return v * min(F(1), z / U, z * z / D) / (z - 1)
             fixed += max([4 * aa] + [cost(z) for z in (lo, x, y) if z >= lo])
-    assert small < 1
+    _check(small < 1)
     for z, ds in sorted(events.items()):
         if z >= lo:
-            assert (A * z + B) * z + C < z - 1, (n, z)
+            _check((A * z + B) * z + C < z - 1, (n, z))
         for da, db, dc in ds:
             A += da
             B += db
             C += dc
-    assert A == B == 0 and C == sum(H.values()) - 1
+    _check(A == B == 0 and C == sum(H.values()) - 1)
     return fixed if get_fixed else None
 
 
@@ -201,37 +202,37 @@ def _mul_d8(i, j):
 def verify_all_primitive():
     t0 = time.time()
     # Global Maroti/Liebeck-Saxl cutoff n >= 532 (sharpness at 531)
-    assert not _lepow(_mar(531), (531 + 2) // 3)
+    _check(not _lepow(_mar(531), (531 + 2) // 3))
     for n in range(532, 1024):
-        assert _lepow(_mar(n), (n + 2) // 3)
+        _check(_lepow(_mar(n), (n + 2) // 3))
     j = 10
-    assert 6 * (j + 1) * (j + 2) <= 1 << j
-    assert j + 3 < 2 * (j + 1)
+    _check(6 * (j + 1) * (j + 2) <= 1 << j)
+    _check(j + 3 < 2 * (j + 1))
 
     # Wreath-product / subset induction bases
     for m in (7, 8, 9):
-        assert _lepow(fac(m), 2 * comb(m - 2, 2)) == (m == 9)
-    assert 10 <= 2 ** 7
-    assert 1 + 2 * comb(5, 2) <= 3 * comb(5, 2)
-    assert _lepow(6 * fac(5) ** 3, 2 * 25)
-    assert 6 ** 3 <= 2 ** 11 and 7 ** 3 < 4 * 6 ** 3
+        _check(_lepow(fac(m), 2 * comb(m - 2, 2)) == (m == 9))
+    _check(10 <= 2 ** 7)
+    _check(1 + 2 * comb(5, 2) <= 3 * comb(5, 2))
+    _check(_lepow(6 * fac(5) ** 3, 2 * 25))
+    _check(6 ** 3 <= 2 ** 11 and 7 ** 3 < 4 * 6 ** 3)
     for m, r in ((3, 6), (4, 5)):
-        assert m ** (r - 1) < 532 <= m ** r
-        assert _lepow(fac(m) ** r * fac(r), 2 * m ** (r - 1))
-    assert (8 * 40) ** 4 <= 2 ** 38 and 41 ** 4 < 2 * 40 ** 4
+        _check(m ** (r - 1) < 532 <= m ** r)
+        _check(_lepow(fac(m) ** r * fac(r), 2 * m ** (r - 1)))
+    _check((8 * 40) ** 4 <= 2 ** 38 and 41 ** 4 < 2 * 40 ** 4)
     q = F(1, 8)
-    assert 4 * q * q / (1 - q) < 1
-    assert 4 * ((1 + q * q / (1 - q)) ** 2 - 1) + F(4, 32) < 1
-    assert F(20, 3) + F(18, 49) >= 7 and F(32, 5) + F(18, 25) >= 7
+    _check(4 * q * q / (1 - q) < 1)
+    _check(4 * ((1 + q * q / (1 - q)) ** 2 - 1) + F(4, 32) < 1)
+    _check(F(20, 3) + F(18, 49) >= 7 and F(32, 5) + F(18, 25) >= 7)
 
     # Moved-letter budgets for pairs (12..39) and grids (10..39)
     for m in range(12, 40):
-        assert _upper_52(_pair_terms(m)) < 1 << 52
+        _check(_upper_52(_pair_terms(m)) < 1 << 52)
     for m in range(10, 40):
-        assert _upper_52(_grid_terms(m)) < 1 << 52
-    assert 10 ** 6 * _upper_52(_pair_terms(34)) < 1 << 52
+        _check(_upper_52(_grid_terms(m)) < 1 << 52)
+    _check(10 ** 6 * _upper_52(_pair_terms(34)) < 1 << 52)
     for terms in (_pair_terms(12), _grid_terms(10)):
-        assert sum(F(v, d) for v, d in terms) < 1
+        _check(sum(F(v, d) for v, d in terms) < 1)
 
     # Finite Cameron actions via common-P cycle-type certificate
     for m in (7, 8):
@@ -250,8 +251,8 @@ def verify_all_primitive():
             continue
         num += 1
         b = _certify_cameron(sum((H5[i] for i in S), Counter()), get_fixed=True)
-        assert (b >= 1) == (S == [0, 1, 2, 3] or len(S) == 8)
-    assert num == 10
+        _check((b >= 1) == (S == [0, 1, 2, 3] or len(S) == 8))
+    _check(num == 10)
     return {"status": "PASS", "elapsed_sec": round(time.time() - t0, 3), "cutoff_n": 532, "s5_wr_s2_subgroups": num}
 
 
@@ -261,7 +262,7 @@ def verify_all_primitive():
 
 def _rootup_frac(q, k, scale=10 ** 9):
     q = F(q)
-    assert q >= 0
+    _check(q >= 0)
     t, d = q.numerator * scale ** k, q.denominator
     hi = 1
     while hi ** k * d < t:
@@ -278,7 +279,7 @@ def _rootup_frac(q, k, scale=10 ** 9):
 
 def _rootlo_frac(q, k, scale=10 ** 9):
     q = F(q)
-    assert q >= 0
+    _check(q >= 0)
     t, d = q.numerator * scale ** k, q.denominator
     hi = 1
     while hi ** k * d <= t:
@@ -315,18 +316,18 @@ def verify_s7_f42():
                 cells += 1
                 return
             mid = (lo + hi) / 2
-            assert hi - lo > F(1, 10000), (lo, hi)
+            _check(hi - lo > F(1, 10000), (lo, hi))
             test_cell(lo, mid)
             test_cell(mid, hi)
         test_cell(p, q)
     # Exterior endpoints P <= 3/2 and P >= 41
-    assert 7 * (F(1, 6)) ** 3 + 14 * (F(1, 6)) ** 3 + 14 * (F(1, 8)) ** 3 <= F(8, 9) * F(1, 2)
-    assert 35 <= F(8, 9) * 40
+    _check(7 * (F(1, 6)) ** 3 + 14 * (F(1, 6)) ** 3 + 14 * (F(1, 8)) ** 3 <= F(8, 9) * F(1, 2))
+    _check(35 <= F(8, 9) * 40)
     # Also verify C_7 collective bound endpoints and A_7 split pair sqrt(7)/70 < 1/25
-    assert 7 * 25 * 25 < 70 * 70
+    _check(7 * 25 * 25 < 70 * 70)
     # Verify PSL_2(7) degree-3 and degree-6 character coefficients
-    assert F(42, 75) + _rootup_frac(F(128, 729), 2) < 1
-    assert F(7, 9) + F(8, 54) == F(25, 27) < 1
+    _check(F(42, 75) + _rootup_frac(F(128, 729), 2) < 1)
+    _check(F(7, 9) + F(8, 54) == F(25, 27) < 1)
     return {"status": "PASS", "elapsed_sec": round(time.time() - t0, 3), "f42_cells": cells}
 
 
@@ -335,9 +336,9 @@ def verify_s7_psl27_all_P():
     # --- (a) P <= 2 (Pass 4 exact rational certificate) ---
     C59 = F(5, 9)
     x0, t0_c = F(2633, 1000), F(13, 50)
-    assert x0 / 3 + F(13, 735) * x0 * x0 >= 1
-    assert (1 + t0_c) ** 3 >= 2
-    assert C59 * x0 < 6
+    _check(x0 / 3 + F(13, 735) * x0 * x0 >= 1)
+    _check((1 + t0_c) ** 3 >= 2)
+    _check(C59 * x0 < 6)
     N_low = 1024
     for j in range(N_low):
         l = F(3, 7) + F(4 * j, 7 * N_low)
@@ -347,7 +348,7 @@ def verify_s7_psl27_all_P():
         E1 = m + C59 * S * (x0 * x0 - 3 * m) / 18
         E2 = m + C59 * max(S ** 3 / 27 + S * U * U / 8, S ** 3 / 32 + U * U / 4)
         diff = 1 - min(E1, E2)
-        assert diff >= 0 and diff * diff >= 8 * (S / 3) ** 3 * (U / 4) ** 4
+        _check(diff >= 0 and diff * diff >= 8 * (S / 3) ** 3 * (U / 4) ** 4)
 
     # --- (b) 2 < P <= 59/25 and 179/4 <= P < 62 (Pass 5 exact rational certificate) ---
     a_f, b_f = F(1, 24), F(5, 432)
@@ -361,10 +362,10 @@ def verify_s7_psl27_all_P():
         hi = F(2) + F(9, 25) * (k + 1) / 200
         T = (-F(2) + _rootup_frac(4 + 36 * (hi - 1), 2)) / 3
         R = (-F(245) + _rootup_frac(245 ** 2 + 38220 * (hi - 1), 2)) / 26
-        assert R <= F(7, 3) * T
+        _check(R <= F(7, 3) * T)
         val = max(F_poly(min(T, R), T) + _rootup_frac(8 * (min(T, R) / 7) ** 7, 2),
                   F_poly(R, T) + _rootup_frac(8 * (R / 7) ** 7, 2))
-        assert val <= lo - 1
+        _check(val <= lo - 1)
 
     # --- (c) 59/25 <= P <= 3 (Pass 6 exact rational 2D box certificate with g_b) ---
     def gb(x):
@@ -410,7 +411,7 @@ def verify_s7_psl27_all_P():
         B = u * u / 3 + hl * u * S + clipped(K, D, S, d)
         if B <= p - 1:
             return
-        assert depth < 64
+        _check(depth < 64)
         if 3 * (q - p) > q * (u - l):
             v = (p + q) / 2
             check_p6(p, v, l, u, depth + 1)
@@ -433,16 +434,16 @@ def verify_s7_psl27_all_P():
         r = isqrt(a)
         return r + (r * r < a)
 
-    assert sum(F(1, fac(j)) for j in range(8)) + F(9, 8 * fac(8)) < F(87, 32)
-    assert F(1, 3) - F(25, 216) - F(3, 16) >= 0
-    assert F(5, 3) - F(1, 3) - F(3, 4) >= 0 and F(5, 9) >= F(1, 2)
+    _check(sum(F(1, fac(j)) for j in range(8)) + F(9, 8 * fac(8)) < F(87, 32))
+    _check(F(1, 3) - F(25, 216) - F(3, 16) >= 0)
+    _check(F(5, 3) - F(1, 3) - F(3, 4) >= 0 and F(5, 9) >= F(1, 2))
     n_p = 2048
     for i in range(3 * n_p):
         A_p = 10 * n_p ** 3 + 3 * i * n_p * n_p + 30 * i * i * n_p + 10 * i ** 3
-        assert A_p * A_p >= 2592 * (i + 1) ** 3 * n_p ** 3
-    assert 900 * 3 >= 2592
-    assert 2 * F(32, 315) + F(3, 175) == F(347, 1575)
-    assert 2 * F(10, 63) - F(4, 3) * F(2, 35) + F(2, 105) == F(82, 315)
+        _check(A_p * A_p >= 2592 * (i + 1) ** 3 * n_p ** 3)
+    _check(900 * 3 >= 2592)
+    _check(2 * F(32, 315) + F(3, 175) == F(347, 1575))
+    _check(2 * F(10, 63) - F(4, 3) * F(2, 35) + F(2, 105) == F(82, 315))
 
     def make_table(r):
         C = [F(1)]
@@ -519,7 +520,7 @@ def verify_s7_psl27_all_P():
         for s in range(low, a + 1, step):
             t = min(a, s + step)
             h = 7 * N - s
-            assert h > 0
+            _check(h > 0)
             V = max(0, 7 * N + 2 * x - up(t * t, N))
             l = V * N // h
             if 2 * V * N > h * h:
@@ -632,7 +633,7 @@ def verify_s7_psl27_all_P():
     def prove(p, q):
         if q - p <= max(N // 2, (p - 2 * N) // 6) and try_interval(p, q):
             return
-        assert q - p > 2, (F(p, N), F(q, N))
+        _check(q - p > 2, (F(p, N), F(q, N)))
         m = (p + q) // 2
         prove(p, m)
         prove(m, q)
@@ -650,16 +651,16 @@ def verify_s7_psl27_all_P():
         h = min(F(1), _rootup_frac(w, 2))
         X1 = F(7, 2) * (2 + 2 * h + F(1, 6) + F(1, 7))
         alpha_lo = 3 * _rootlo_frac(h, 3)
-        assert alpha_lo > 1
+        _check(alpha_lo > 1)
         X2 = 4 * r - alpha_lo - F(3, 4) * (alpha_lo - 1) ** 2 + hi / (48 * h)
         R = max(X1, X2)
         T = F(7) + hi / 72
-        assert R <= F(7, 3) * T
+        _check(R <= F(7, 3) * T)
         l1 = _rootup_frac(w ** 7, 4)
         l2 = _rootup_frac(F(1, 6) ** 7, 4)
         l3 = _rootup_frac(F(1, 7) ** 7, 4)
         B7 = 4 * (3 + 2 * (l1 + l2 + l3) + l1 * l2 + l1 * l3 + l2 * l3)
-        assert max(F_poly(min(T, R), T), F_poly(R, T)) + B7 <= lo - 1
+        _check(max(F_poly(min(T, R), T), F_poly(R, T)) + B7 <= lo - 1)
 
     # P >= 62 endpoint check (Pass 4 Sec. 3)
     P62 = F(62)
@@ -669,11 +670,11 @@ def verify_s7_psl27_all_P():
     w2 = _rootup_frac(F(1, 6) ** 7, 4)
     w3 = _rootup_frac(F(1, 7) ** 7, 4)
     E62 = x62 + C59 * (189 - 27 * Y62 + F(9, 7) * Y62 * Y62) + 4 * (3 + 2 * (w1 + w2 + w3) + w1 * w2 + w1 * w3 + w2 * w3)
-    assert E62 < 61
-    assert F(7, 240) * (1 + 27 * C59) + F(16 * 7, 480) < 1
+    _check(E62 < 61)
+    _check(F(7, 240) * (1 + 27 * C59) + F(16 * 7, 480) < 1)
     # 120 <= P <= 168 check
     Y120 = F(5)
-    assert 16 + C59 * (189 - 27 * Y120 + F(9, 7) * Y120 * Y120) + 48 < 119
+    _check(16 + C59 * (189 - 27 * Y120 + F(9, 7) * Y120 * Y120) + 48 < 119)
     return {"status": "PASS", "elapsed_sec": round(time.time() - t0, 3), "windows_certified": ["[1,2]", "(2,59/25]", "[59/25,3]", "[3,179/4]", "[179/4,62)", "[62,120]", "[120,168]", "[168,infty)"]}
 
 
@@ -715,14 +716,14 @@ def verify_an_sn_identities():
             g = [L_op(y, b) for b in range(l + 1)]
             def nabla(arr, k, b):
                 return sum((-1) ** j * comb(k, j) * arr[b - j] for j in range(k + 1))
-            assert nabla(g, l, l) == 0
+            _check(nabla(g, l, l) == 0)
             for k in range(l):
                 u = [_fall(b, k) / _fall(l - 1, k) * nabla(g, k, b) if b >= k else F(0) for b in range(l)]
                 for b in range(l + 1):
                     bk = _fall(b, k) / _fall(l, k)
                     bk1 = _fall(b, k + 1) / _fall(l, k + 1)
                     rhs = (bk * nabla(g, k, b) if b >= k else F(0)) - (bk1 * nabla(g, k + 1, b) if b >= k + 1 else F(0))
-                    assert L_op(u, b) == rhs
+                    _check(L_op(u, b) == rhs)
 
     # 2. Pass 8 Eq. (12)-(13) surrounding-hook identity & weight ratio
     def remove_hstrips(lam, v):
@@ -768,8 +769,8 @@ def verify_an_sn_identities():
                         abs_uv += term
                 k = u + v
                 bound = F(h1, h1 + k) * F(fac(p), fac(p + u)) * F(fac(p), fac(p + v)) * _fall(t, k)
-                assert abs_uv / lead <= bound
-        assert lhs == rhs
+                _check(abs_uv / lead <= bound)
+        _check(lhs == rhs)
 
     # 3. Pass 9 cardioid cycle sieve exactness on 4x4 complex Hermitian matrix
     rng = random.Random(999)
@@ -796,25 +797,25 @@ def verify_an_sn_identities():
         s_22 += w * (t2 * t2) / 8
     ex_22 = sum(prod(C[i][pi[i]] for i in range(n4)) for pi in permutations(range(n4))
                 if all(pi[pi[i]] == i and pi[i] != i for i in range(n4)))
-    assert abs(s_22 - ex_22) < 1e-11
+    _check(abs(s_22 - ex_22) < 1e-11)
 
     # 4. Pass 10 two-column identity & row-peeling positive-induction prefactor
     for n in [6, 7, 8, 9]:
         for k in range(1, n // 2 + 1):
             f = _hook_dim([2] * k + [1] * (n - 2 * k))
-            assert f == comb(n, k) - comb(n, k - 1)
-            assert F(comb(n, k - 1), f) == F(k, n - 2 * k + 1)
+            _check(f == comb(n, k) - comb(n, k - 1))
+            _check(F(comb(n, k - 1), f) == F(k, n - 2 * k + 1))
     for xi in [(5, 3, 2, 1), (6, 4, 4, 2, 1), (4, 3, 3, 3)]:
         m, h, tau = sum(xi), xi[0], xi[1:]
         lhs = F(comb(m, h) * _hook_dim(tau), _hook_dim(xi))
         tc = [sum(1 for r in tau if r >= j) for j in range(1, h + 1)]
         rhs = prod(1 + F(tc[j - 1], h - j + 1) for j in range(1, h + 1))
-        assert lhs == rhs
+        _check(lhs == rhs)
 
     # 5. Exact S_3-subdirect polynomial identity: 1 - 4a + 6a^2 - 3a^4 = (1-a)((1-a)^3 + 4a^3)
     for num in range(101):
         a = F(num, 100)
-        assert (1 - a) * ((1 - a) ** 3 + 4 * a ** 3) == 1 - 4 * a + 6 * a * a - 3 * a ** 4
+        _check((1 - a) * ((1 - a) ** 3 + 4 * a ** 3) == 1 - 4 * a + 6 * a * a - 3 * a ** 4)
 
     return {"status": "PASS", "elapsed_sec": round(time.time() - t0, 3)}
 

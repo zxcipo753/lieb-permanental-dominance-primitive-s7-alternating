@@ -1,0 +1,186 @@
+{
+  "file_count": 50,
+  "total_lines": 12552,
+  "per_file_lines": {
+    "LiebP1.lean": 10,
+    "LiebP1/AlternatingSymmetricCore.lean": 628,
+    "LiebP1/Audit.lean": 78,
+    "LiebP1/CamCerts/Budgets.lean": 52,
+    "LiebP1/CamCerts/Budgets2.lean": 35,
+    "LiebP1/CamCerts/Grid7.lean": 16,
+    "LiebP1/CamCerts/Grid8.lean": 57,
+    "LiebP1/CamCerts/Grid8Data.lean": 1716,
+    "LiebP1/CamCerts/Grid8P0.lean": 15,
+    "LiebP1/CamCerts/Grid8P1.lean": 15,
+    "LiebP1/CamCerts/Grid8P2.lean": 15,
+    "LiebP1/CamCerts/Grid8P3.lean": 15,
+    "LiebP1/CamCerts/Grid8P4.lean": 15,
+    "LiebP1/CamCerts/Grid8P5.lean": 15,
+    "LiebP1/CamCerts/Grid9.lean": 58,
+    "LiebP1/CamCerts/Grid9Data.lean": 3612,
+    "LiebP1/CamCerts/Grid9MergeA.lean": 26,
+    "LiebP1/CamCerts/Grid9MergeB.lean": 23,
+    "LiebP1/CamCerts/Grid9P0.lean": 15,
+    "LiebP1/CamCerts/Grid9P1.lean": 15,
+    "LiebP1/CamCerts/Grid9P2.lean": 15,
+    "LiebP1/CamCerts/Grid9P3.lean": 15,
+    "LiebP1/CamCerts/Grid9P4.lean": 15,
+    "LiebP1/CamCerts/Grid9P5.lean": 15,
+    "LiebP1/CamCerts/Pairs11.lean": 51,
+    "LiebP1/CamCerts/Pairs11Data.lean": 166,
+    "LiebP1/CamCerts/Pairs11P0.lean": 16,
+    "LiebP1/CamCerts/Pairs11P1.lean": 16,
+    "LiebP1/CamCerts/Pairs11P2.lean": 16,
+    "LiebP1/CamCerts/Pairs11P3.lean": 16,
+    "LiebP1/CamCerts/SmallActions.lean": 40,
+    "LiebP1/PSL27Certs.lean": 638,
+    "LiebP1/PSL27W4/C0.lean": 18,
+    "LiebP1/PSL27W4/C1.lean": 18,
+    "LiebP1/PSL27W4/C10.lean": 18,
+    "LiebP1/PSL27W4/C2.lean": 18,
+    "LiebP1/PSL27W4/C3.lean": 18,
+    "LiebP1/PSL27W4/C4.lean": 18,
+    "LiebP1/PSL27W4/C5.lean": 18,
+    "LiebP1/PSL27W4/C6.lean": 18,
+    "LiebP1/PSL27W4/C7.lean": 18,
+    "LiebP1/PSL27W4/C8.lean": 18,
+    "LiebP1/PSL27W4/C9.lean": 18,
+    "LiebP1/PSL27W4/Common.lean": 79,
+    "LiebP1/PSL27Windows.lean": 410,
+    "LiebP1/PrimitiveCore.lean": 1556,
+    "LiebP1/PrimitiveCutoff.lean": 148,
+    "LiebP1/S7Certs.lean": 87,
+    "LiebP1/S7SubgroupsAndF42.lean": 1274,
+    "LiebP1/SpecGate.lean": 1350
+  },
+  "build_seconds": 0.14,
+  "axioms": {
+    "LiebP1.Audit.verified_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.Audit.statement_rfl": [
+      "propext"
+    ],
+    "LiebP1.Audit.primitive_theorem_A_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.Audit.s7_subgroups_f42_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.Audit.psl27_windows_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.Audit.alternating_symmetric_spec_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.PrimitiveCutoff.upper52_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.PrimitiveCutoff.primitive_theorem_A_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.S7SubgroupsAndF42.s3_subdirect_operator_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.S7SubgroupsAndF42.s7_subgroups_and_f42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.PSL27Windows.w4_deg6_sos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.PSL27Windows.psl27_all_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.AlternatingSymmetricCore.pieri_annihilation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.AlternatingSymmetricCore.pieri_telescoping": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.AlternatingSymmetricCore.two_column_ratio_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiebP1.AlternatingSymmetricCore.alternating_symmetric_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "export": {
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "bytes": 30962636,
+    "lines": 608239,
+    "sha256": "a2c97ce0af64d6b62e29b9648b8195674e44d28a111e77bd284ff730fdee6f0b",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "LiebP1.AlternatingSymmetricCore.alternating_symmetric_core",
+      "LiebP1.AlternatingSymmetricCore.pieri_annihilation",
+      "LiebP1.AlternatingSymmetricCore.pieri_telescoping",
+      "LiebP1.AlternatingSymmetricCore.two_column_ratio_universal",
+      "LiebP1.Audit.alternating_symmetric_spec_rfl",
+      "LiebP1.Audit.primitive_theorem_A_spec_rfl",
+      "LiebP1.Audit.psl27_windows_spec_rfl",
+      "LiebP1.Audit.s7_subgroups_f42_spec_rfl",
+      "LiebP1.Audit.statement_rfl",
+      "LiebP1.Audit.verified_bundle",
+      "LiebP1.PSL27Windows.psl27_all_windows",
+      "LiebP1.PSL27Windows.w4_deg6_sos",
+      "LiebP1.PrimitiveCutoff.primitive_theorem_A_core",
+      "LiebP1.PrimitiveCutoff.upper52_sound",
+      "LiebP1.S7SubgroupsAndF42.s3_subdirect_operator_pos",
+      "LiebP1.S7SubgroupsAndF42.s7_subgroups_and_f42"
+    ],
+    "decl_counts": {
+      "inductive": 189,
+      "def": 2036,
+      "thm": 2794,
+      "axiom": 3,
+      "opaque": 2,
+      "quot": 4
+    },
+    "total_exported_decls": 5028,
+    "export_seconds": 1.8
+  },
+  "leanchecker_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_seconds": 193.27,
+  "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_paranoid_seconds": 248.43,
+  "leanchecker_fresh": "exit 0",
+  "leanchecker_fresh_seconds": 216.23,
+  "nanoda_bin": "Checked 5463 declarations with no errors",
+  "nanoda_seconds": 73.09,
+  "elapsed_seconds": 733.25
+}

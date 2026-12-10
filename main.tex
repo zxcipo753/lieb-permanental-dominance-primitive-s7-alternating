@@ -42,7 +42,7 @@
 \title{Lieb's Permanental Dominance Conjecture for Primitive Groups,
 All Subgroups of \texorpdfstring{$S_7$}{S7}, and Large-Degree Alternating and Symmetric Characters}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 10, 2026}
+\date{December 11, 2026}
 
 \begin{document}
 \maketitle
@@ -4079,17 +4079,62 @@ leave a long row.
 \section{Finite verification and the remaining problems}
 \label{sec:frontier}
 
-The standalone program \texttt{verify.py} certifies finite arithmetic
+The standalone program \texttt{verify.py} certifies the finite arithmetic
 checks. Its certificates are the explicitly enumerated evaluations
 and comparisons of integers and rationals in the program; no certified
 inequality uses floating point. The implementation is pure Python
-and rejects execution with assertions disabled by a startup guard
-\verb|if not __debug__:|. The reported running time is about \(1.2\)
-seconds. These finite assertions should be distinguished from the
-uniform results: the variational estimate, the character and sampling
-bounds, the Johnson-scheme positivity argument, and the line-deletion
-theorems are analytic proofs, not extrapolations from finite matrix
-tests.
+standard library only and enforces every check via explicit runtime
+exceptions (zero bare \texttt{assert} statements, so optimization flags
+such as \texttt{-O} cannot bypass verification), completing in under
+one second.
+
+\paragraph{Formal verification in Lean~4.}
+Every finite, rational, combinatorial, and algebraic certificate in
+\texttt{verify.py} is independently formalized in the accompanying
+pure-kernel Lean~4.35.0 development (\texttt{lean/}, 50 files,
+12{,}552 lines, zero external or Mathlib dependencies, zero
+\texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}).
+All top-level specifications are collected transparently in
+\texttt{SpecGate.lean} and locked by definitional equality
+(\texttt{rfl}) in \texttt{Audit.lean}, with every public theorem
+depending strictly on the standard Lean axioms
+\(\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}\).
+The exported proof closure (5{,}028 exported declarations) passes
+\texttt{lake --wfail build}, \texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export},
+\texttt{leanchecker --fresh}, and the independent Rust kernel
+\texttt{nanoda\_bin} (5{,}463 declarations checked, zero errors).
+Concretely, the formalization covers:
+(i)~for Theorem~\ref{thm:A}, Mar\'oti cutoff sharpness at \(n=531\) and
+universal closure for all \(n\ge532\), all wreath/subset/tail
+inductions, \texttt{upper52} soundness and moved-letter budgets,
+universal common-\(P\) dominance (\(\forall P>1\)) across all 13 finite
+Cameron actions, and the enumeration and fixed-\(P\) obstruction
+characterization of all 10 subgroups of \(S_5\wr S_2\) containing
+\(A_5^2\);
+(ii)~for Theorem~\ref{thm:B} (\(S_7\) and \(F_{42}\)), exact subgroup,
+order, transitivity, and cycle-type certificates for
+\(\GL_3(2)\cong\PSL_2(7)\) and \(F_{42}\), all 33 fixed-point-free
+intransitive conjugacy classes of \(S_7\) (pairwise non-conjugacy via
+fixed-point power signatures and Goursat quotients in \(\{1,2,3,6\}\),
+completing the 96-class taxonomy), complete \(F_{42}\) dominance for
+all \(P>1\), \(A_7\) and \(\PSL_2(7)\) character bounds, and universal
+\(S_3\)-subdirect operator positivity;
+(iii)~for Theorem~\ref{thm:B} (\(\PSL_2(7)\)), complete rational and
+pure-integer closure across all 8 permanent windows from \([1,2]\) to
+\([168,\infty)\), including the universal degree-6 sum-of-squares
+inequality and the 63-interval, 542-strip certificate on
+\([3,179/4]\); and
+(iv)~for Theorems~\ref{thm:C}--\ref{thm:E}, universal Pieri
+annihilation and telescoping (\(\forall l\ge1\)), surrounding-hook
+Jacobi--Trudi and strip ratios, exact \(\mathbb{Z}[\sqrt{2},i]\)
+cardioid moments and \(4\times4\) cycle sieve, and universal two-column
+dimension-ratio and row-peeling inequalities.
+These formal and finite certificates should be distinguished from the
+analytic matrix, variational, spectral-dispersion, Johnson-scheme
+positivity, line-deletion, and representation-theoretic bridges
+connecting them to arbitrary complex positive semidefinite matrices,
+which remain proved in prose.
 
 For the symmetric and alternating groups, a remaining obstruction
 is a macroscopic hook surrounding a macroscopic core outside the
@@ -4117,7 +4162,7 @@ Qian Peng and Peiwei Wu conceived the research program, posed the subgroup
 and large-degree permanental dominance problems, directed the proof
 strategy, and take responsibility for the content of the paper.
 AI assistants (Codex and Antigravity) contributed to proof exploration,
-exact verification scripting, and manuscript drafting.
+exact verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright

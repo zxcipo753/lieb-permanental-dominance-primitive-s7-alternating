@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: article
 title: "Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters"
-version: "1.0.0"
-doi: "10.5281/zenodo.25053876"
-date-released: "2026-12-10"
+version: "1.1.0"
+doi: "10.5281/zenodo.25069537"
+date-released: "2026-12-11"
 authors:
   - family-names: "Peng"
     given-names: "Qian"

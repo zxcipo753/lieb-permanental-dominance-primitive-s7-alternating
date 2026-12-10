@@ -1,18 +1,18 @@
 {
   "all_primitive_n_ge_532": {
     "status": "PASS",
-    "elapsed_sec": 0.07,
+    "elapsed_sec": 0.035,
     "cutoff_n": 532,
     "s5_wr_s2_subgroups": 10
   },
   "s7_f42_and_a7_and_psl_deg3_6": {
     "status": "PASS",
-    "elapsed_sec": 0.189,
+    "elapsed_sec": 0.057,
     "f42_cells": 395
   },
   "s7_psl27_all_P_windows": {
     "status": "PASS",
-    "elapsed_sec": 0.89,
+    "elapsed_sec": 0.361,
     "windows_certified": [
       "[1,2]",
       "(2,59/25]",
@@ -26,8 +26,8 @@
   },
   "an_sn_core_identities": {
     "status": "PASS",
-    "elapsed_sec": 0.138
+    "elapsed_sec": 0.053
   },
-  "total_elapsed_sec": 1.287,
+  "total_elapsed_sec": 0.506,
   "overall_status": "ALL PASSED"
 }

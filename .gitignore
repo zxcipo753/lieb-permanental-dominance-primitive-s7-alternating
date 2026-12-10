@@ -11,3 +11,6 @@ __pycache__/
 *.png
 
 *.tar.gz
+lean/.lake/
+*.ndjson
+*.export
